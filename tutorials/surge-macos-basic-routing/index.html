@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Surge macOS 基础分流入门：策略组与规则集（Rule-Set）概念解析 | VPNcnGo</title>
+    <meta name="description" content="分步演示「Surge macOS 基础分流入门：策略组与规则集（Rule-Set）概念解析」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。" />
+    
+    <link rel="canonical" href="https://vpncngo.top/tutorials/surge-macos-basic-routing/" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    
+
+    <meta property="og:site_name" content="VPNcnGo 节点指南" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Surge macOS 基础分流入门：策略组与规则集（Rule-Set）概念解析 | VPNcnGo" />
+    <meta property="og:description" content="分步演示「Surge macOS 基础分流入门：策略组与规则集（Rule-Set）概念解析」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。" />
+    <meta property="og:url" content="https://vpncngo.top/tutorials/surge-macos-basic-routing/" />
+    <meta property="og:image" content="https://vpncngo.top/images/og-default.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Surge macOS 基础分流入门：策略组与规则集（Rule-Set）概念解析 | VPNcnGo" />
+    <meta name="twitter:description" content="分步演示「Surge macOS 基础分流入门：策略组与规则集（Rule-Set）概念解析」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。" />
+
+    
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Surge macOS 基础分流入门：策略组与规则集（Rule-Set）概念解析",
+      "description": "分步演示「Surge macOS 基础分流入门：策略组与规则集（Rule-Set）概念解析」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。",
+      "datePublished": "2026-12-15T00:00:00.000Z",
+      "dateModified": "2026-12-15T00:00:00.000Z",
+      "author": { "@type": "Organization", "name": "VPNcnGo 编辑团队" },
+      "publisher": { "@type": "Organization", "name": "VPNcnGo 节点指南", "url": "https://vpncngo.top" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://vpncngo.top/tutorials/surge-macos-basic-routing/" }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://vpncngo.top/" },
+        { "@type": "ListItem", "position": 2, "name": "使用教程", "item": "https://vpncngo.top/tutorials/" },
+        { "@type": "ListItem", "position": 3, "name": "Surge macOS 基础分流入门：策略组与规则集（Rule-Set）概念解析" }
+      ]
+    }
+  </script>
+  
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        
+        {
+          "@type": "Question",
+          "name": "配置完成后部分海外应用仍然无法连接怎么办？",
+          "acceptedAnswer": { "@type": "Answer", "text": "请检查是否需要开启 TUN 虚拟网卡模式，并在客户端内更新最新规则集与节点订阅。" }
+        }
+        
+      ]
+    }
+  </script>
+  
+
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳至正文内容</a>
+
+    <header class="mobile-topbar">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>VPNcnGo</span>
+      </a>
+      <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="side-rail">导航菜单</button>
+    </header>
+
+    <div class="app-shell">
+      <aside id="side-rail" class="side-rail" aria-label="侧边导航栏">
+        <a class="rail-brand" href="../../index.html">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <div>
+            <div>VPNcnGo</div>
+            <div style="font-size:0.72rem;font-weight:400;color:var(--sidebar-muted);">vpncngo.top</div>
+          </div>
+        </a>
+
+        <a class="rail-search" href="../../search/index.html">
+          <span>站内检索文章 / 协议...</span>
+          <span>搜索</span>
+        </a>
+
+        
+        <div class="rail-group">
+          <p class="rail-group-title">核心选型</p>
+          <nav class="rail-nav" aria-label="核心选型">
+            
+              
+              <a href="../../index.html">首页概览</a>
+            
+              
+              <a href="../../recommendations/index.html">机场推荐</a>
+            
+              
+              <a href="../../rankings/index.html">机场排行</a>
+            
+              
+              <a href="../../reviews/index.html">机场测评</a>
+            
+          </nav>
+        </div>
+        
+        <div class="rail-group">
+          <p class="rail-group-title">学习与实战</p>
+          <nav class="rail-nav" aria-label="学习与实战">
+            
+              
+              <a href="../../knowledge/index.html">知识库</a>
+            
+              
+              <a href="../index.html" aria-current="page">使用教程</a>
+            
+              
+              <a href="../../blog/index.html">博客文章</a>
+            
+          </nav>
+        </div>
+        
+        <div class="rail-group">
+          <p class="rail-group-title">索引与说明</p>
+          <nav class="rail-nav" aria-label="索引与说明">
+            
+              
+              <a href="../../tags/index.html">标签索引</a>
+            
+              
+              <a href="../../about/index.html">关于我们</a>
+            
+              
+              <a href="../../contact/index.html">联系与反馈</a>
+            
+              
+              <a href="../../privacy/index.html">隐私说明</a>
+            
+          </nav>
+        </div>
+        
+
+        <div class="rail-note">
+          <strong>核验状态：</strong>2026-12-15<br />
+          套餐价格与节点状态随服务商动态调整，请以页面标注核验日期为准。
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <div class="topbar-strip">
+          <ol class="breadcrumbs" aria-label="面包屑导航">
+            
+  <li><a href="../../index.html">首页</a></li>
+  <li><span aria-hidden="true">/</span><a href="../index.html">使用教程</a></li>
+  <li><span aria-hidden="true">/</span><span aria-current="page">Surge macOS 基础分流入门：策略组与规则集（Rule-Set）概念解析</span></li>
+
+          </ol>
+          <div class="topbar-right">
+            <details class="contact-popover">
+              <summary class="contact-trigger">联络我们</summary>
+              <div class="contact-menu" role="region" aria-label="官方联络渠道">
+                <p class="contact-menu-title">商务合作与技术咨询</p>
+                <p class="contact-menu-desc">如需节点选型建议、测评勘误反馈或商务合作对接，欢迎通过以下官方渠道联系我们：</p>
+                <a class="contact-action-btn" href="mailto:xintangtang888@gmail.com">
+                  <span>Gmail：xintangtang888@gmail.com</span>
+                  <span class="contact-action-tag">发送邮件</span>
+                </a>
+                <a class="contact-action-btn" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow">
+                  <span>Telegram：@xintangtang</span>
+                  <span class="contact-action-tag">即时沟通</span>
+                </a>
+                <a style="font-size:0.78rem;text-align:right;" href="../../contact/index.html">查看完整联系说明 &rarr;</a>
+              </div>
+            </details>
+            <span class="topbar-status">更新于 2026-12-15</span>
+          </div>
+        </div>
+
+        <main id="main-content" class="page-wrap">
+          
+  
+  
+
+  <div class="article-layout">
+    <article class="article-main">
+      <header class="article-header">
+        <div class="card-meta">
+          <a class="badge" href="../index.html">使用教程</a>
+          <span class="badge badge-dark">macOS 教程</span>
+        </div>
+        <h1>Surge macOS 基础分流入门：策略组与规则集（Rule-Set）概念解析</h1>
+        <p class="article-summary">分步演示「Surge macOS 基础分流入门：策略组与规则集（Rule-Set）概念解析」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。</p>
+        <div class="article-meta">
+          <span>作者：VPNcnGo 编辑团队</span>
+          <span>发布：<time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></span>
+          <span>更新：<time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></span>
+        </div>
+      </header>
+
+      
+
+      
+
+      
+      <section class="callout" aria-label="核心要点">
+        <h2 class="callout-title" style="border:none;padding:0;margin-top:0;">核心要点速览</h2>
+        <ul>
+          
+            <li>务必从官方渠道下载客户端，并在配置前同步设备系统时间。</li>
+          
+            <li>日常使用保持「规则 (Rule)」分流模式，兼顾访问速度与流量节省。</li>
+          
+        </ul>
+      </section>
+      
+
+      <div class="prose">
+        <p>本教程面向普通用户，详细说明<strong>Surge macOS 基础分流入门：策略组与规则集（Rule-Set）概念解析</strong>的标准操作流程与注意事项。</p>
+<h2 id="一准备工作">一、准备工作</h2>
+<ol>
+<li>从客户端官方开源仓库或可信应用商店获取最新版本客户端。</li>
+<li>登录您所选机场服务的用户面板（可参考 <a href="../../recommendations/index.html">机场推荐</a>），复制对应的订阅链接。</li>
+<li>核对当前设备的系统时间已开启自动同步，避免因时间误差导致 TLS 握手失败。</li>
+</ol>
+<h2 id="二核心配置步骤">二、核心配置步骤</h2>
+<ol>
+<li><strong>导入订阅</strong>：在客户端的「订阅 / Profiles」模块粘贴订阅 URL 并完成拉取更新。</li>
+<li><strong>设置分流模式</strong>：将代理模式保持在 <strong>规则 (Rule / 配置)</strong>，确保国内网站与常用 App 直连访问。</li>
+<li><strong>测速并选定节点</strong>：运行延迟测试后，优先选择香港、日本或新加坡等低延迟、低丢包节点。</li>
+</ol>
+<h2 id="三常见问题排查">三、常见问题排查</h2>
+<ul>
+<li>若导入订阅超时，可尝试在服务面板切换备用订阅域名，或开启本地已有代理后重新拉取。</li>
+<li>更多协议原理与排障技巧，可阅读 <a href="../../knowledge/proxy-protocols-explained/index.html">代理协议对比指南</a> 与 <a href="../../blog/evening-peak-slowdown-troubleshooting/index.html">晚高峰卡顿排查清单</a>。</li>
+</ul>
+
+      </div>
+
+      
+      <section style="margin-top:2rem;">
+        <h2 id="常见问题-faq">常见问题 (FAQ)</h2>
+        <div class="faq-list">
+          
+          <details class="faq-item">
+            <summary>配置完成后部分海外应用仍然无法连接怎么办？</summary>
+            <p>请检查是否需要开启 TUN 虚拟网卡模式，并在客户端内更新最新规则集与节点订阅。</p>
+          </details>
+          
+        </div>
+      </section>
+      
+
+      
+      <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+          <strong style="font-size:0.9rem;">本文标签：</strong>
+          <ul class="tag-list">
+            
+              <li><a class="tag-chip" href="../../search/index.html?q=macOS%E6%95%99%E7%A8%8B">#macOS教程</a></li>
+            
+              <li><a class="tag-chip" href="../../search/index.html?q=%E6%A1%8C%E9%9D%A2%E7%AB%AF%E9%85%8D%E7%BD%AE">#桌面端配置</a></li>
+            
+              <li><a class="tag-chip" href="../../search/index.html?q=%E5%88%86%E6%B5%81%E8%A7%84%E5%88%99">#分流规则</a></li>
+            
+          </ul>
+        </div>
+      </footer>
+      
+
+      
+      
+      <nav class="post-pager" aria-label="文章上下篇导航">
+        
+        <a class="pager-card" href="../macos-zsh-terminal-proxy/index.html">
+          <span class="pager-dir">&larr; 上一篇</span>
+          <span class="pager-title">macOS 终端 zsh / bash 一键开启与关闭代理环境变量（alias 技巧）</span>
+        </a>
+        
+        
+        <a class="pager-card is-next" href="../macos-dns-flush-and-location/index.html">
+          <span class="pager-dir">下一篇 &rarr;</span>
+          <span class="pager-title">macOS 切换代理后域名解析异常？清理 DNS 缓存与网络位置设置</span>
+        </a>
+        
+      </nav>
+      
+    </article>
+
+    <aside class="sidebar-right" aria-label="文章目录与相关推荐">
+      
+      <section class="sidebar-box">
+        <h2 id="文章目录">文章目录</h2>
+        <ul class="toc-list">
+          
+            <li><a href="#一准备工作">一、准备工作</a></li>
+          
+            <li><a href="#二核心配置步骤">二、核心配置步骤</a></li>
+          
+            <li><a href="#三常见问题排查">三、常见问题排查</a></li>
+          
+        </ul>
+      </section>
+      
+
+      
+      <section class="sidebar-box">
+        <h2 id="相关文章推荐">相关文章推荐</h2>
+        <ul class="toc-list">
+          
+            <li><a href="../clash-verge-macos-silicon/index.html">Clash Verge macOS (Apple Silicon M1/M2/M3/M4) 安装与权限设置教程</a></li>
+          
+            <li><a href="../mihomo-party-macos-guide/index.html">Mihomo Party macOS 版配置指南：菜单栏网速显示与快捷切换</a></li>
+          
+            <li><a href="../stash-macos-beginner-guide/index.html">Stash for macOS 入门配置教程：兼容 Clash 订阅的原生苹果客户端</a></li>
+          
+        </ul>
+      </section>
+      
+
+      <section class="sidebar-box">
+        <h2 id="热门机场推荐直达">热门机场推荐直达</h2>
+        <ul class="toc-list">
+          
+            <li><a href="../../providers/breezenet/index.html">#1 微风网络 Breezenet（¥8 / 月起）</a></li>
+          
+            <li><a href="../../providers/twilight/index.html">#2 暮光网络（¥20 / 月起）</a></li>
+          
+            <li><a href="../../providers/flycat/index.html">#3 飞猫云（¥7 / 月起）</a></li>
+          
+            <li><a href="../../providers/dalaoyun/index.html">#4 大佬云（¥18 / 月起）</a></li>
+          
+          <li><a href="../../providers/tiaotiaoyu/index.html">#16 跳跳鱼加速器（不限流量）</a></li>
+          <li><a href="../../rankings/index.html"><strong>查看全部 16 家排行 &rarr;</strong></a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+        </main>
+
+        <footer class="workspace-footer">
+          <span>&copy; 2026 vpncngo.top · VPNcnGo 节点指南</span>
+          <div class="footer-links">
+            <a href="../../about/index.html">关于我们</a>
+            <a href="../../contact/index.html">联系与反馈</a>
+            <a href="../../privacy/index.html">隐私说明</a>
+            <a href="../../sitemap.xml">网站地图</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="../../js/site.js"></script>
+    
+  </body>
+</html>

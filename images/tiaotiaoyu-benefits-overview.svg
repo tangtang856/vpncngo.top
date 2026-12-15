@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="ttybg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ttybg)"/>
+  <circle cx="290" cy="315" r="165" fill="#059669" opacity="0.22"/>
+  <circle cx="290" cy="315" r="125" fill="#059669"/>
+  <text x="290" y="305" text-anchor="middle" font-family="system-ui, sans-serif" font-size="76" font-weight="800" fill="#ffffff">∞</text>
+  <text x="290" y="355" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#ecfdf5">不限流量上限</text>
+
+  <text x="520" y="165" font-family="system-ui, sans-serif" font-size="40" font-weight="800" fill="#ffffff">跳跳鱼加速器专属福利</text>
+  <rect x="520" y="205" width="210" height="54" rx="27" fill="#fbbf24"/>
+  <text x="625" y="240" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#111827">永久 6 折优惠</text>
+  <text x="755" y="240" font-family="system-ui, sans-serif" font-size="22" fill="#d1fae5">新用户首购 &amp; 续费通用</text>
+
+  <line x1="520" y1="295" x2="1100" y2="295" stroke="#374151" stroke-width="2"/>
+  <text x="520" y="350" font-family="system-ui, sans-serif" font-size="23" fill="#f9fafb">• 每日签到：每天领取 30 分钟免费时长</text>
+  <text x="520" y="402" font-family="system-ui, sans-serif" font-size="23" fill="#f9fafb">• 邀请好友：双方各得 1 天 VIP，购 VIP 返 1/3 天数</text>
+  <text x="520" y="454" font-family="system-ui, sans-serif" font-size="23" fill="#fde68a">• 设备规则：单账号严禁多设备同时登录</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <rect x="50" y="50" width="1100" height="530" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="100" y="125" font-family="system-ui, sans-serif" font-size="38" font-weight="800" fill="#0f172a">客户端配置标准流程：订阅导入到规则分流</text>
+  <rect x="100" y="220" width="290" height="220" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="130" y="275" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#1d4ed8">步骤 1：导入订阅</text>
+  <text x="130" y="320" font-family="system-ui, sans-serif" font-size="18" fill="#334155">复制服务商提供的</text>
+  <text x="130" y="350" font-family="system-ui, sans-serif" font-size="18" fill="#334155">HTTPS 订阅链接并更新</text>
+  <rect x="455" y="220" width="290" height="220" rx="14" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="485" y="275" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#0f766e">步骤 2：延迟测速</text>
+  <text x="485" y="320" font-family="system-ui, sans-serif" font-size="18" fill="#334155">测试可用节点延迟</text>
+  <text x="485" y="350" font-family="system-ui, sans-serif" font-size="18" fill="#334155">选择低丢包地区节点</text>
+  <rect x="810" y="220" width="290" height="220" rx="14" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="840" y="275" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#0f172a">步骤 3：开启分流</text>
+  <text x="840" y="320" font-family="system-ui, sans-serif" font-size="18" fill="#334155">启用规则模式 (Rule)</text>
+  <text x="840" y="350" font-family="system-ui, sans-serif" font-size="18" fill="#334155">国内直连、海外走代理</text>
+</svg>
