@@ -1,0 +1,21 @@
+---
+layout: base.njk
+seoTitle: 标签索引 — 按主题浏览全部内容 | VPNcnGo
+description: 通过标签快速检索 VPNcnGo 的机场VPN推荐、协议科普、客户端教程与实测报告。
+breadcrumbTitle: 标签索引
+topbarStatus: 按主题标签快速筛选
+---
+<section class="page-intro">
+  <h1>全站标签索引</h1>
+  <p>点击任意标签即可跳转到站内搜索并展示对应文章。</p>
+</section>
+
+<section class="card">
+  <ul class="tag-list">
+    {% for t in collections.tagList %}
+      <li>
+        <a class="tag-chip" href="{{ ('search/index.html?q=' + (t.tag | urlencode)) | rel(page.url) }}">#{{ t.tag }} ({{ t.count }})</a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

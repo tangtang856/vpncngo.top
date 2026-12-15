@@ -1,0 +1,56 @@
+---
+layout: base.njk
+pagination:
+  data: collections.tutorials
+  size: 12
+  alias: posts
+permalink: "tutorials/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+seoTitle: 使用教程 — 50篇全平台客户端下载、订阅导入与分流规则配置指南 | VPNcnGo
+description: 汇总50篇 Windows、macOS、iOS、Android 与 Linux/软路由客户端使用教程，涵盖 Clash Verge、Shadowrocket、sing-box、OpenClash 等完整配置。
+breadcrumbTitle: 使用教程
+topbarStatus: 全平台客户端配置指南 (共 {{ collections.tutorials.length }} 篇)
+---
+<section class="page-intro">
+  <h1>使用教程：全平台客户端配置、分流规则与故障排查</h1>
+  <p>涵盖 Windows、macOS、iOS、Android 与 Linux/软路由常见客户端的订阅导入、TUN 虚拟网卡模式开启与分流规则设置（共 {{ collections.tutorials.length }} 篇教程）。</p>
+</section>
+
+<section class="section-block" style="margin-top:0;">
+  <div class="section-header">
+    <h2>操作教程列表 (第 {{ pagination.pageNumber + 1 }} / {{ pagination.pages.length }} 页)</h2>
+    <a class="more-link" href="{{ 'knowledge/index.html' | rel(page.url) }}">查看概念知识库 &rarr;</a>
+  </div>
+  <div class="grid-3">
+    {% for item in posts %}
+    <article class="card">
+      {% if item.data.cover %}
+      <a class="card-cover" href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">
+        <img src="{{ item.data.cover.src | rel(page.url) }}" alt="{{ item.data.cover.alt }}" width="1200" height="630" loading="lazy" decoding="async" />
+      </a>
+      {% endif %}
+      <div class="card-meta"><span class="badge">{{ item.data.category }}</span><time datetime="{{ item.data.updatedDate | isoDate }}">{{ item.data.updatedDate | formatDate }}</time></div>
+      <h3><a href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">{{ item.data.title }}</a></h3>
+      <p>{{ item.data.description }}</p>
+      <div class="card-footer"><span>使用教程</span><a href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">阅读全文 &rarr;</a></div>
+    </article>
+    {% endfor %}
+  </div>
+
+  {% if pagination.pages.length > 1 %}
+  <nav class="pagination" aria-label="教程分页导航">
+    {% if pagination.href.previous %}
+      <a href="{{ (pagination.href.previous.slice(1) + 'index.html') | rel(page.url) }}">&larr; 上一页</a>
+    {% endif %}
+    {% for pHref in pagination.hrefs %}
+      {% if loop.index0 == pagination.pageNumber %}
+        <span class="is-active" aria-current="page">{{ loop.index }}</span>
+      {% else %}
+        <a href="{{ (pHref.slice(1) + 'index.html') | rel(page.url) }}">{{ loop.index }}</a>
+      {% endif %}
+    {% endfor %}
+    {% if pagination.href.next %}
+      <a href="{{ (pagination.href.next.slice(1) + 'index.html') | rel(page.url) }}">下一页 &rarr;</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+</section>

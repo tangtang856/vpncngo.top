@@ -1,0 +1,28 @@
+---
+permalink: "js/search-data.js"
+eleventyExcludeFromCollections: true
+---
+window.SEARCH_INDEX = [
+{% for p in providers %}
+  {
+    "title": {{ (p.name + ' — 套餐价格、流量与节点测速') | json | safe }},
+    "description": {{ p.tdk.description | json | safe }},
+    "url": {{ ('../providers/' + p.slug + '/index.html') | json | safe }},
+    "section": "品牌详情",
+    "category": {{ p.lineType | json | safe }},
+    "tags": {{ p.protocols | json | safe }},
+    "updatedDate": "{{ p.updatedDate }}"
+  },
+{% endfor %}
+{% for item in collections.articles %}
+  {
+    "title": {{ item.data.title | json | safe }},
+    "description": {{ item.data.description | json | safe }},
+    "url": {{ ('..' + item.url + 'index.html') | json | safe }},
+    "section": {{ site.sections[item.data.section].label | json | safe }},
+    "category": {{ item.data.category | json | safe }},
+    "tags": {{ (item.data.tags or []) | json | safe }},
+    "updatedDate": "{{ item.data.updatedDate | formatDate }}"
+  }{% if not loop.last %},{% endif %}
+{% endfor %}
+];

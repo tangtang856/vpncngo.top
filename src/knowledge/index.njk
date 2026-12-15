@@ -1,0 +1,30 @@
+---
+layout: base.njk
+seoTitle: 机场节点知识库 — 协议原理、专线与选购常识百科 | VPNcnGo
+description: 面向普通读者的机场节点知识库，通俗解释 Shadowsocks、Trojan、VLESS、Hysteria2、IEPL 专线及订阅安全等核心概念。
+breadcrumbTitle: 知识库
+topbarStatus: 协议科普与线路架构百科
+---
+<section class="page-intro">
+  <h1>机场节点知识库：协议原理、专线架构与安全常识</h1>
+  <p>用通俗易懂的语言解释机场节点背后的技术概念，包括 Shadowsocks、Trojan、VLESS、Hysteria2 等协议差异，以及 BGP 中转与 IEPL 专线。</p>
+</section>
+
+<section class="section-block" style="margin-top:0;">
+  <div class="section-header"><h2>知识库词条 ({{ collections.knowledge.length }})</h2><a class="more-link" href="{{ 'tutorials/index.html' | rel(page.url) }}">前往使用教程 &rarr;</a></div>
+  <div class="grid-3">
+    {% for item in collections.knowledge %}
+    <article class="card">
+      {% if item.data.cover %}
+      <a class="card-cover" href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">
+        <img src="{{ item.data.cover.src | rel(page.url) }}" alt="{{ item.data.cover.alt }}" width="1200" height="630" loading="lazy" decoding="async" />
+      </a>
+      {% endif %}
+      <div class="card-meta"><span class="badge">知识库</span><time datetime="{{ item.data.updatedDate | isoDate }}">{{ item.data.updatedDate | formatDate }}</time></div>
+      <h3><a href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">{{ item.data.title }}</a></h3>
+      <p>{{ item.data.description }}</p>
+      <div class="card-footer"><span>{{ item.data.category }}</span><a href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">阅读全文 &rarr;</a></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>机场节点知识库 — 协议原理、专线与选购常识百科 | VPNcnGo</title>
+    <meta name="description" content="面向普通读者的机场节点知识库，通俗解释 Shadowsocks、Trojan、VLESS、Hysteria2、IEPL 专线及订阅安全等核心概念。" />
+    
+    <link rel="canonical" href="https://vpncngo.top/knowledge/" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+    
+
+    <meta property="og:site_name" content="VPNcnGo 节点指南" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="机场节点知识库 — 协议原理、专线与选购常识百科 | VPNcnGo" />
+    <meta property="og:description" content="面向普通读者的机场节点知识库，通俗解释 Shadowsocks、Trojan、VLESS、Hysteria2、IEPL 专线及订阅安全等核心概念。" />
+    <meta property="og:url" content="https://vpncngo.top/knowledge/" />
+    <meta property="og:image" content="https://vpncngo.top/images/og-default.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="机场节点知识库 — 协议原理、专线与选购常识百科 | VPNcnGo" />
+    <meta name="twitter:description" content="面向普通读者的机场节点知识库，通俗解释 Shadowsocks、Trojan、VLESS、Hysteria2、IEPL 专线及订阅安全等核心概念。" />
+
+    
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳至正文内容</a>
+
+    <header class="mobile-topbar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>VPNcnGo</span>
+      </a>
+      <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="side-rail">导航菜单</button>
+    </header>
+
+    <div class="app-shell">
+      <aside id="side-rail" class="side-rail" aria-label="侧边导航栏">
+        <a class="rail-brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <div>
+            <div>VPNcnGo</div>
+            <div style="font-size:0.72rem;font-weight:400;color:var(--sidebar-muted);">vpncngo.top</div>
+          </div>
+        </a>
+
+        <a class="rail-search" href="../search/index.html">
+          <span>站内检索文章 / 协议...</span>
+          <span>搜索</span>
+        </a>
+
+        
+        <div class="rail-group">
+          <p class="rail-group-title">核心选型</p>
+          <nav class="rail-nav" aria-label="核心选型">
+            
+              
+              <a href="../index.html">首页概览</a>
+            
+              
+              <a href="../recommendations/index.html">机场推荐</a>
+            
+              
+              <a href="../rankings/index.html">机场排行</a>
+            
+              
+              <a href="../reviews/index.html">机场测评</a>
+            
+          </nav>
+        </div>
+        
+        <div class="rail-group">
+          <p class="rail-group-title">学习与实战</p>
+          <nav class="rail-nav" aria-label="学习与实战">
+            
+              
+              <a href="index.html" aria-current="page">知识库</a>
+            
+              
+              <a href="../tutorials/index.html">使用教程</a>
+            
+              
+              <a href="../blog/index.html">博客文章</a>
+            
+          </nav>
+        </div>
+        
+        <div class="rail-group">
+          <p class="rail-group-title">索引与说明</p>
+          <nav class="rail-nav" aria-label="索引与说明">
+            
+              
+              <a href="../tags/index.html">标签索引</a>
+            
+              
+              <a href="../about/index.html">关于我们</a>
+            
+              
+              <a href="../contact/index.html">联系与反馈</a>
+            
+              
+              <a href="../privacy/index.html">隐私说明</a>
+            
+          </nav>
+        </div>
+        
+
+        <div class="rail-note">
+          <strong>核验状态：</strong>2026-12-15<br />
+          套餐价格与节点状态随服务商动态调整，请以页面标注核验日期为准。
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <div class="topbar-strip">
+          <ol class="breadcrumbs" aria-label="面包屑导航">
+            
+              <li><a href="../index.html">首页</a></li>
+              
+                <li><span aria-hidden="true">/</span><span aria-current="page">知识库</span></li>
+              
+            
+          </ol>
+          <div class="topbar-right">
+            <details class="contact-popover">
+              <summary class="contact-trigger">联络我们</summary>
+              <div class="contact-menu" role="region" aria-label="官方联络渠道">
+                <p class="contact-menu-title">商务合作与技术咨询</p>
+                <p class="contact-menu-desc">如需节点选型建议、测评勘误反馈或商务合作对接，欢迎通过以下官方渠道联系我们：</p>
+                <a class="contact-action-btn" href="mailto:xintangtang888@gmail.com">
+                  <span>Gmail：xintangtang888@gmail.com</span>
+                  <span class="contact-action-tag">发送邮件</span>
+                </a>
+                <a class="contact-action-btn" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow">
+                  <span>Telegram：@xintangtang</span>
+                  <span class="contact-action-tag">即时沟通</span>
+                </a>
+                <a style="font-size:0.78rem;text-align:right;" href="../contact/index.html">查看完整联系说明 &rarr;</a>
+              </div>
+            </details>
+            <span class="topbar-status">协议科普与线路架构百科</span>
+          </div>
+        </div>
+
+        <main id="main-content" class="page-wrap">
+          <section class="page-intro">
+  <h1>机场节点知识库：协议原理、专线架构与安全常识</h1>
+  <p>用通俗易懂的语言解释机场节点背后的技术概念，包括 Shadowsocks、Trojan、VLESS、Hysteria2 等协议差异，以及 BGP 中转与 IEPL 专线。</p>
+</section>
+
+<section class="section-block" style="margin-top:0;">
+  <div class="section-header"><h2 id="知识库词条-2">知识库词条 (2)</h2><a class="more-link" href="../tutorials/index.html">前往使用教程 &rarr;</a></div>
+  <div class="grid-3">
+    
+    <article class="card">
+      
+      <a class="card-cover" href="proxy-protocols-explained/index.html">
+        <img src="../images/protocol-comparison-diagram.svg" alt="四种常见代理协议的特点与适用场景对比图" width="1200" height="630" loading="lazy" decoding="async" />
+      </a>
+      
+      <div class="card-meta"><span class="badge">知识库</span><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></div>
+      <h3><a href="proxy-protocols-explained/index.html">代理协议怎么选？Shadowsocks、Trojan、VLESS 与 Hysteria2 通俗对比</a></h3>
+      <p>用通俗语言对比 Shadowsocks、Trojan、VLESS 与 Hysteria2 四种主流机场节点协议的原理、延迟特点与适用场景。</p>
+      <div class="card-footer"><span>协议科普</span><a href="proxy-protocols-explained/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+    <article class="card">
+      
+      <a class="card-cover" href="iepl-vs-bgp-transit/index.html">
+        <img src="../images/iepl-vs-bgp-architecture.svg" alt="海外直连、BGP 多线中转与 IEPL 内网专线架构对比图" width="1200" height="630" loading="lazy" decoding="async" />
+      </a>
+      
+      <div class="card-meta"><span class="badge">知识库</span><time datetime="2026-12-14T00:00:00.000Z">2026-12-14</time></div>
+      <h3><a href="iepl-vs-bgp-transit/index.html">直连、BGP 中转与 IEPL 专线有什么区别？一文看懂机场线路架构</a></h3>
+      <p>详细对比机场节点常见的海外直连、BGP 多线中转和 IEPL/IPLC 专线三种架构，解释为什么它们的价格和晚高峰稳定性差异巨大。</p>
+      <div class="card-footer"><span>线路架构</span><a href="iepl-vs-bgp-transit/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+  </div>
+</section>
+
+        </main>
+
+        <footer class="workspace-footer">
+          <span>&copy; 2026 vpncngo.top · VPNcnGo 节点指南</span>
+          <div class="footer-links">
+            <a href="../about/index.html">关于我们</a>
+            <a href="../contact/index.html">联系与反馈</a>
+            <a href="../privacy/index.html">隐私说明</a>
+            <a href="../sitemap.xml">网站地图</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="../js/site.js"></script>
+    
+  </body>
+</html>

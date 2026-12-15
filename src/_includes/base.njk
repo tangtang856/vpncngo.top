@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ seoTitle or title or site.title }}</title>
+    <meta name="description" content="{{ description or site.description }}" />
+    {% if keywords %}<meta name="keywords" content="{{ keywords }}" />{% endif %}
+    <link rel="canonical" href="{{ page.url | absUrl }}" />
+    <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | rel(page.url) }}" />
+    <link rel="stylesheet" href="{{ 'css/style.css' | rel(page.url) }}" />
+    {% if noindex %}<meta name="robots" content="noindex, nofollow" />{% endif %}
+
+    <meta property="og:site_name" content="{{ site.name }}" />
+    <meta property="og:locale" content="{{ site.locale }}" />
+    <meta property="og:type" content="{{ ogType or 'website' }}" />
+    <meta property="og:title" content="{{ seoTitle or title or site.title }}" />
+    <meta property="og:description" content="{{ description or site.description }}" />
+    <meta property="og:url" content="{{ page.url | absUrl }}" />
+    <meta property="og:image" content="{{ site.url }}/{{ ogImage or site.defaultOgImage }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ seoTitle or title or site.title }}" />
+    <meta name="twitter:description" content="{{ description or site.description }}" />
+
+    {% block headExtra %}{% endblock %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳至正文内容</a>
+
+    <header class="mobile-topbar">
+      <a class="brand" href="{{ 'index.html' | rel(page.url) }}">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>{{ site.shortName }}</span>
+      </a>
+      <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="side-rail">导航菜单</button>
+    </header>
+
+    <div class="app-shell">
+      <aside id="side-rail" class="side-rail" aria-label="侧边导航栏">
+        <a class="rail-brand" href="{{ 'index.html' | rel(page.url) }}">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <div>
+            <div>{{ site.shortName }}</div>
+            <div style="font-size:0.72rem;font-weight:400;color:var(--sidebar-muted);">{{ site.domain }}</div>
+          </div>
+        </a>
+
+        <a class="rail-search" href="{{ 'search/index.html' | rel(page.url) }}"{% if page.url == '/search/' %} aria-current="page"{% endif %}>
+          <span>站内检索文章 / 协议...</span>
+          <span>搜索</span>
+        </a>
+
+        {% for group in site.navGroups %}
+        <div class="rail-group">
+          <p class="rail-group-title">{{ group.title }}</p>
+          <nav class="rail-nav" aria-label="{{ group.title }}">
+            {% for item in group.items %}
+              {% set isCurrent = (page.url == '/' and item.match == '/') or (item.match != '/' and page.url.startsWith(item.match)) %}
+              <a href="{{ item.path | rel(page.url) }}"{% if isCurrent %} aria-current="page"{% endif %}>{{ item.label }}</a>
+            {% endfor %}
+          </nav>
+        </div>
+        {% endfor %}
+
+        <div class="rail-note">
+          <strong>核验状态：</strong>2026-12-15<br />
+          套餐价格与节点状态随服务商动态调整，请以页面标注核验日期为准。
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <div class="topbar-strip">
+          <ol class="breadcrumbs" aria-label="面包屑导航">
+            {% block breadcrumbs %}
+              <li><a href="{{ 'index.html' | rel(page.url) }}">首页</a></li>
+              {% if breadcrumbTitle %}
+                <li><span aria-hidden="true">/</span><span aria-current="page">{{ breadcrumbTitle }}</span></li>
+              {% endif %}
+            {% endblock %}
+          </ol>
+          <div class="topbar-right">
+            <details class="contact-popover">
+              <summary class="contact-trigger">联络我们</summary>
+              <div class="contact-menu" role="region" aria-label="官方联络渠道">
+                <p class="contact-menu-title">商务合作与技术咨询</p>
+                <p class="contact-menu-desc">如需节点选型建议、测评勘误反馈或商务合作对接，欢迎通过以下官方渠道联系我们：</p>
+                <a class="contact-action-btn" href="mailto:{{ site.email }}">
+                  <span>Gmail：{{ site.email }}</span>
+                  <span class="contact-action-tag">发送邮件</span>
+                </a>
+                <a class="contact-action-btn" href="{{ site.telegramUrl }}" target="_blank" rel="noopener noreferrer nofollow">
+                  <span>Telegram：{{ site.telegram }}</span>
+                  <span class="contact-action-tag">即时沟通</span>
+                </a>
+                <a style="font-size:0.78rem;text-align:right;" href="{{ 'contact/index.html' | rel(page.url) }}">查看完整联系说明 &rarr;</a>
+              </div>
+            </details>
+            <span class="topbar-status">{{ topbarStatus or '主题：机场节点 · 机场VPN推荐 · 独立技术指南' }}</span>
+          </div>
+        </div>
+
+        <main id="main-content" class="page-wrap">
+          {% block content %}{{ content | safe }}{% endblock %}
+        </main>
+
+        <footer class="workspace-footer">
+          <span>&copy; {{ site.copyrightYear }} {{ site.domain }} · {{ site.name }}</span>
+          <div class="footer-links">
+            <a href="{{ 'about/index.html' | rel(page.url) }}">关于我们</a>
+            <a href="{{ 'contact/index.html' | rel(page.url) }}">联系与反馈</a>
+            <a href="{{ 'privacy/index.html' | rel(page.url) }}">隐私说明</a>
+            <a href="{{ 'sitemap.xml' | rel(page.url) }}">网站地图</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="{{ 'js/site.js' | rel(page.url) }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

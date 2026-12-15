@@ -1,0 +1,30 @@
+---
+layout: base.njk
+permalink: "404.html"
+seoTitle: 页面未找到 (404) | VPNcnGo
+description: 抱歉，您访问的页面不存在或已被移动。请返回首页、使用站内搜索或浏览核心栏目。
+noindex: true
+breadcrumbTitle: 404 未找到
+topbarStatus: HTTP 404
+---
+<section class="page-intro" style="text-align:center;padding:2.75rem 1.5rem;border-left:none;">
+  <p style="font-size:3rem;font-weight:800;color:var(--primary);margin:0;">404</p>
+  <h1>抱歉，找不到该页面</h1>
+  <p style="max-width:520px;margin:0.5rem auto 1.5rem;">您访问的链接可能已过期、拼写有误，或内容已归档至其他栏目。您可以返回首页或使用站内搜索。</p>
+  <div class="hero-actions" style="justify-content:center;">
+    <a class="btn btn-primary" href="{{ 'index.html' | rel(page.url) }}">返回首页</a>
+    <a class="btn btn-secondary" href="{{ 'search/index.html' | rel(page.url) }}">站内搜索</a>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-header"><h2>快速前往核心栏目</h2></div>
+  <div class="grid-3">
+    <a class="card" href="{{ 'recommendations/index.html' | rel(page.url) }}"><h3>机场推荐</h3><p>浏览机场推荐全部内容 &rarr;</p></a>
+    <a class="card" href="{{ 'rankings/index.html' | rel(page.url) }}"><h3>机场排行</h3><p>浏览机场排行全部内容 &rarr;</p></a>
+    <a class="card" href="{{ 'reviews/index.html' | rel(page.url) }}"><h3>机场测评</h3><p>浏览机场测评全部内容 &rarr;</p></a>
+    <a class="card" href="{{ 'knowledge/index.html' | rel(page.url) }}"><h3>知识库</h3><p>浏览知识库全部内容 &rarr;</p></a>
+    <a class="card" href="{{ 'tutorials/index.html' | rel(page.url) }}"><h3>使用教程</h3><p>浏览使用教程全部内容 &rarr;</p></a>
+    <a class="card" href="{{ 'blog/index.html' | rel(page.url) }}"><h3>博客文章</h3><p>浏览博客文章全部内容 &rarr;</p></a>
+  </div>
+</section>

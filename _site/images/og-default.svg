@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#111827"/>
+  <rect x="64" y="64" width="1072" height="502" rx="20" fill="#1f2937" stroke="#374151" stroke-width="2"/>
+  <rect x="112" y="116" width="60" height="60" rx="12" fill="#059669"/>
+  <path d="M127 133l15 28 15-28h-6.5l-8.5 16-8.5-16H127z" fill="#ffffff"/>
+  <text x="192" y="158" font-family="system-ui, sans-serif" font-size="32" font-weight="700" fill="#f9fafb">VPNcnGo · vpncngo.top</text>
+  <text x="112" y="268" font-family="system-ui, sans-serif" font-size="50" font-weight="800" fill="#ffffff">机场VPN推荐与节点测评指南</text>
+  <text x="112" y="332" font-family="system-ui, sans-serif" font-size="26" fill="#9ca3af">左侧导航知识门户 · 套餐对比 · 晚高峰测评 · 协议百科</text>
+  <rect x="112" y="405" width="210" height="52" rx="10" fill="#059669"/>
+  <text x="217" y="439" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#ffffff">机场推荐</text>
+  <rect x="346" y="405" width="210" height="52" rx="10" fill="#374151"/>
+  <text x="451" y="439" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#f9fafb">综合排行</text>
+  <rect x="580" y="405" width="210" height="52" rx="10" fill="#374151"/>
+  <text x="685" y="439" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="600" fill="#f9fafb">使用教程</text>
+</svg>

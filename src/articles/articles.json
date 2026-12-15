@@ -1,0 +1,4 @@
+{
+  "layout": "article.njk",
+  "permalink": "/{{ section }}/{{ page.fileSlug }}/index.html"
+}

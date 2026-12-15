@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>使用教程 — 50篇全平台客户端下载、订阅导入与分流规则配置指南 | VPNcnGo</title>
+    <meta name="description" content="汇总50篇 Windows、macOS、iOS、Android 与 Linux/软路由客户端使用教程，涵盖 Clash Verge、Shadowrocket、sing-box、OpenClash 等完整配置。" />
+    
+    <link rel="canonical" href="https://vpncngo.top/tutorials/page/4/" />
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg" />
+    <link rel="stylesheet" href="../../../css/style.css" />
+    
+
+    <meta property="og:site_name" content="VPNcnGo 节点指南" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="使用教程 — 50篇全平台客户端下载、订阅导入与分流规则配置指南 | VPNcnGo" />
+    <meta property="og:description" content="汇总50篇 Windows、macOS、iOS、Android 与 Linux/软路由客户端使用教程，涵盖 Clash Verge、Shadowrocket、sing-box、OpenClash 等完整配置。" />
+    <meta property="og:url" content="https://vpncngo.top/tutorials/page/4/" />
+    <meta property="og:image" content="https://vpncngo.top/images/og-default.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="使用教程 — 50篇全平台客户端下载、订阅导入与分流规则配置指南 | VPNcnGo" />
+    <meta name="twitter:description" content="汇总50篇 Windows、macOS、iOS、Android 与 Linux/软路由客户端使用教程，涵盖 Clash Verge、Shadowrocket、sing-box、OpenClash 等完整配置。" />
+
+    
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳至正文内容</a>
+
+    <header class="mobile-topbar">
+      <a class="brand" href="../../../index.html">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>VPNcnGo</span>
+      </a>
+      <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="side-rail">导航菜单</button>
+    </header>
+
+    <div class="app-shell">
+      <aside id="side-rail" class="side-rail" aria-label="侧边导航栏">
+        <a class="rail-brand" href="../../../index.html">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <div>
+            <div>VPNcnGo</div>
+            <div style="font-size:0.72rem;font-weight:400;color:var(--sidebar-muted);">vpncngo.top</div>
+          </div>
+        </a>
+
+        <a class="rail-search" href="../../../search/index.html">
+          <span>站内检索文章 / 协议...</span>
+          <span>搜索</span>
+        </a>
+
+        
+        <div class="rail-group">
+          <p class="rail-group-title">核心选型</p>
+          <nav class="rail-nav" aria-label="核心选型">
+            
+              
+              <a href="../../../index.html">首页概览</a>
+            
+              
+              <a href="../../../recommendations/index.html">机场推荐</a>
+            
+              
+              <a href="../../../rankings/index.html">机场排行</a>
+            
+              
+              <a href="../../../reviews/index.html">机场测评</a>
+            
+          </nav>
+        </div>
+        
+        <div class="rail-group">
+          <p class="rail-group-title">学习与实战</p>
+          <nav class="rail-nav" aria-label="学习与实战">
+            
+              
+              <a href="../../../knowledge/index.html">知识库</a>
+            
+              
+              <a href="../../index.html" aria-current="page">使用教程</a>
+            
+              
+              <a href="../../../blog/index.html">博客文章</a>
+            
+          </nav>
+        </div>
+        
+        <div class="rail-group">
+          <p class="rail-group-title">索引与说明</p>
+          <nav class="rail-nav" aria-label="索引与说明">
+            
+              
+              <a href="../../../tags/index.html">标签索引</a>
+            
+              
+              <a href="../../../about/index.html">关于我们</a>
+            
+              
+              <a href="../../../contact/index.html">联系与反馈</a>
+            
+              
+              <a href="../../../privacy/index.html">隐私说明</a>
+            
+          </nav>
+        </div>
+        
+
+        <div class="rail-note">
+          <strong>核验状态：</strong>2026-12-15<br />
+          套餐价格与节点状态随服务商动态调整，请以页面标注核验日期为准。
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <div class="topbar-strip">
+          <ol class="breadcrumbs" aria-label="面包屑导航">
+            
+              <li><a href="../../../index.html">首页</a></li>
+              
+                <li><span aria-hidden="true">/</span><span aria-current="page">使用教程</span></li>
+              
+            
+          </ol>
+          <div class="topbar-right">
+            <details class="contact-popover">
+              <summary class="contact-trigger">联络我们</summary>
+              <div class="contact-menu" role="region" aria-label="官方联络渠道">
+                <p class="contact-menu-title">商务合作与技术咨询</p>
+                <p class="contact-menu-desc">如需节点选型建议、测评勘误反馈或商务合作对接，欢迎通过以下官方渠道联系我们：</p>
+                <a class="contact-action-btn" href="mailto:xintangtang888@gmail.com">
+                  <span>Gmail：xintangtang888@gmail.com</span>
+                  <span class="contact-action-tag">发送邮件</span>
+                </a>
+                <a class="contact-action-btn" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow">
+                  <span>Telegram：@xintangtang</span>
+                  <span class="contact-action-tag">即时沟通</span>
+                </a>
+                <a style="font-size:0.78rem;text-align:right;" href="../../../contact/index.html">查看完整联系说明 &rarr;</a>
+              </div>
+            </details>
+            <span class="topbar-status">全平台客户端配置指南 (共 {{ collections.tutorials.length }} 篇)</span>
+          </div>
+        </div>
+
+        <main id="main-content" class="page-wrap">
+          <section class="page-intro">
+  <h1>使用教程：全平台客户端配置、分流规则与故障排查</h1>
+  <p>涵盖 Windows、macOS、iOS、Android 与 Linux/软路由常见客户端的订阅导入、TUN 虚拟网卡模式开启与分流规则设置（共 50 篇教程）。</p>
+</section>
+
+<section class="section-block" style="margin-top:0;">
+  <div class="section-header">
+    <h2 id="操作教程列表-第-4-5-页">操作教程列表 (第 4 / 5 页)</h2>
+    <a class="more-link" href="../../../knowledge/index.html">查看概念知识库 &rarr;</a>
+  </div>
+  <div class="grid-3">
+    
+    <article class="card">
+      
+      <div class="card-meta"><span class="badge">Linux 与软路由</span><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></div>
+      <h3><a href="../../linux-server-mihomo-headless/index.html">Linux 无界面服务器部署 Mihomo 内核与 systemd 开机自启教程</a></h3>
+      <p>分步演示「Linux 无界面服务器部署 Mihomo 内核与 systemd 开机自启教程」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。</p>
+      <div class="card-footer"><span>使用教程</span><a href="../../linux-server-mihomo-headless/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+    <article class="card">
+      
+      <div class="card-meta"><span class="badge">Linux 与软路由</span><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></div>
+      <h3><a href="../../docker-daemon-http-proxy/index.html">Docker 拉取海外镜像超时？为 dockerd 配置 HTTP/HTTPS 代理方法</a></h3>
+      <p>分步演示「Docker 拉取海外镜像超时？为 dockerd 配置 HTTP/HTTPS 代理方法」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。</p>
+      <div class="card-footer"><span>使用教程</span><a href="../../docker-daemon-http-proxy/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+    <article class="card">
+      
+      <div class="card-meta"><span class="badge">Linux 与软路由</span><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></div>
+      <h3><a href="../../openwrt-openclash-setup/index.html">OpenWrt 软路由 OpenClash 基础配置：Fake-IP 模式与订阅更新</a></h3>
+      <p>分步演示「OpenWrt 软路由 OpenClash 基础配置：Fake-IP 模式与订阅更新」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。</p>
+      <div class="card-footer"><span>使用教程</span><a href="../../openwrt-openclash-setup/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+    <article class="card">
+      
+      <div class="card-meta"><span class="badge">Linux 与软路由</span><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></div>
+      <h3><a href="../../apple-tv-tvos-proxy-setup/index.html">Apple TV (tvOS) 配置 Stash / Shadowrocket 观看 4K 流媒体教程</a></h3>
+      <p>分步演示「Apple TV (tvOS) 配置 Stash / Shadowrocket 观看 4K 流媒体教程」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。</p>
+      <div class="card-footer"><span>使用教程</span><a href="../../apple-tv-tvos-proxy-setup/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+    <article class="card">
+      
+      <div class="card-meta"><span class="badge">Linux 与软路由</span><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></div>
+      <h3><a href="../../openwrt-passwall-guide/index.html">OpenWrt PassWall 插件配置教程：节点订阅导入与国内外分流</a></h3>
+      <p>分步演示「OpenWrt PassWall 插件配置教程：节点订阅导入与国内外分流」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。</p>
+      <div class="card-footer"><span>使用教程</span><a href="../../openwrt-passwall-guide/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+    <article class="card">
+      
+      <div class="card-meta"><span class="badge">Linux 与软路由</span><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></div>
+      <h3><a href="../../android-tv-box-proxy-guide/index.html">Android TV / 智能电视盒子安装客户端并配置大屏遥控器适配</a></h3>
+      <p>分步演示「Android TV / 智能电视盒子安装客户端并配置大屏遥控器适配」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。</p>
+      <div class="card-footer"><span>使用教程</span><a href="../../android-tv-box-proxy-guide/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+    <article class="card">
+      
+      <div class="card-meta"><span class="badge">Linux 与软路由</span><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></div>
+      <h3><a href="../../bypass-router-gateway-setup/index.html">家庭局域网「旁路由」模式原理与电脑/手机手动指定网关教程</a></h3>
+      <p>分步演示「家庭局域网「旁路由」模式原理与电脑/手机手动指定网关教程」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。</p>
+      <div class="card-footer"><span>使用教程</span><a href="../../bypass-router-gateway-setup/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+    <article class="card">
+      
+      <div class="card-meta"><span class="badge">分流与进阶技巧</span><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></div>
+      <h3><a href="../../custom-direct-proxy-rules/index.html">Clash 规则语法入门：自定义 DOMAIN-SUFFIX 直连与代理域名列表</a></h3>
+      <p>分步演示「Clash 规则语法入门：自定义 DOMAIN-SUFFIX 直连与代理域名列表」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。</p>
+      <div class="card-footer"><span>使用教程</span><a href="../../custom-direct-proxy-rules/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+    <article class="card">
+      
+      <div class="card-meta"><span class="badge">分流与进阶技巧</span><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></div>
+      <h3><a href="../../dedicated-ai-node-group/index.html">如何在客户端中为 ChatGPT / Claude 单独绑定美国或日本稳定节点</a></h3>
+      <p>分步演示「如何在客户端中为 ChatGPT / Claude 单独绑定美国或日本稳定节点」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。</p>
+      <div class="card-footer"><span>使用教程</span><a href="../../dedicated-ai-node-group/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+    <article class="card">
+      
+      <div class="card-meta"><span class="badge">分流与进阶技巧</span><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></div>
+      <h3><a href="../../adblock-rule-set-integration/index.html">在 Mihomo / Clash Verge 中接入轻量广告与追踪域名拦截规则</a></h3>
+      <p>分步演示「在 Mihomo / Clash Verge 中接入轻量广告与追踪域名拦截规则」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。</p>
+      <div class="card-footer"><span>使用教程</span><a href="../../adblock-rule-set-integration/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+    <article class="card">
+      
+      <div class="card-meta"><span class="badge">分流与进阶技巧</span><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></div>
+      <h3><a href="../../streaming-policy-group-setup/index.html">为 Netflix、Disney+ 与 YouTube 分别设置独立策略组的方法</a></h3>
+      <p>分步演示「为 Netflix、Disney+ 与 YouTube 分别设置独立策略组的方法」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。</p>
+      <div class="card-footer"><span>使用教程</span><a href="../../streaming-policy-group-setup/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+    <article class="card">
+      
+      <div class="card-meta"><span class="badge">分流与进阶技巧</span><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></div>
+      <h3><a href="../../url-test-fallback-groups/index.html">看懂 url-test（自动测速）与 fallback（故障转移）策略组区别</a></h3>
+      <p>分步演示「看懂 url-test（自动测速）与 fallback（故障转移）策略组区别」，涵盖客户端获取、订阅导入、规则分流设置及常见连接异常排查步骤。</p>
+      <div class="card-footer"><span>使用教程</span><a href="../../url-test-fallback-groups/index.html">阅读全文 &rarr;</a></div>
+    </article>
+    
+  </div>
+
+  
+  <nav class="pagination" aria-label="教程分页导航">
+    
+      <a href="../3/index.html">&larr; 上一页</a>
+    
+    
+      
+        <a href="../../index.html">1</a>
+      
+    
+      
+        <a href="../2/index.html">2</a>
+      
+    
+      
+        <a href="../3/index.html">3</a>
+      
+    
+      
+        <span class="is-active" aria-current="page">4</span>
+      
+    
+      
+        <a href="../5/index.html">5</a>
+      
+    
+    
+      <a href="../5/index.html">下一页 &rarr;</a>
+    
+  </nav>
+  
+</section>
+
+        </main>
+
+        <footer class="workspace-footer">
+          <span>&copy; 2026 vpncngo.top · VPNcnGo 节点指南</span>
+          <div class="footer-links">
+            <a href="../../../about/index.html">关于我们</a>
+            <a href="../../../contact/index.html">联系与反馈</a>
+            <a href="../../../privacy/index.html">隐私说明</a>
+            <a href="../../../sitemap.xml">网站地图</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="../../../js/site.js"></script>
+    
+  </body>
+</html>

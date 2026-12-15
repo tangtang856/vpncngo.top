@@ -1,0 +1,203 @@
+---
+layout: base.njk
+title: 2027年机场VPN推荐与节点测评指南 — VPNcnGo
+description: 专注于机场节点与机场VPN推荐的独立信息站，提供客观的套餐对比、节点测评、协议知识库、客户端使用教程与常见问题解答。
+---
+{% block headExtra %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "{{ site.name }}",
+      "url": "{{ site.url }}/",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "{{ site.url }}/search/index.html?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
+{% endblock %}
+
+{% block breadcrumbs %}
+  <li><span aria-current="page">首页概览</span></li>
+{% endblock %}
+
+<section class="bento-hero">
+  <div class="hero-panel">
+    <span class="hero-eyebrow">vpncngo.top · 独立节点信息门户</span>
+    <h1>2027年 清晰客观的机场VPN推荐与节点使用指南</h1>
+    <p>
+      面向普通读者的机场节点知识与选型平台。我们整理不同预算下的<strong>机场VPN推荐</strong>方案、综合对比排行、实测体验、协议知识库与全平台客户端教程，帮助你避开常见误区。
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ 'recommendations/index.html' | rel(page.url) }}">进入机场推荐</a>
+      <a class="btn btn-secondary" href="{{ 'rankings/index.html' | rel(page.url) }}">查看对比排行</a>
+      <a class="btn btn-secondary" href="{{ 'tutorials/index.html' | rel(page.url) }}">客户端教程</a>
+    </div>
+  </div>
+
+  <div class="hero-side-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+      <strong style="font-size:0.9rem;color:#e2e8f0;">全球节点动态分布</strong>
+      <span class="badge" style="font-size:0.72rem;">8+ 核心国家/地区</span>
+    </div>
+    <canvas id="node-globe" class="globe-canvas" aria-label="全球多国节点动态旋转地球示意图"></canvas>
+    <div class="globe-tags" aria-label="覆盖国家与地区节点">
+      <span class="tag-chip" style="color:#22d3ee;">香港</span>
+      <span class="tag-chip" style="color:#f472b6;">日本</span>
+      <span class="tag-chip" style="color:#34d399;">新加坡</span>
+      <span class="tag-chip" style="color:#fbbf24;">台湾</span>
+      <span class="tag-chip" style="color:#a78bfa;">韩国</span>
+      <span class="tag-chip" style="color:#60a5fa;">美国</span>
+      <span class="tag-chip" style="color:#fb7185;">英国</span>
+      <span class="tag-chip" style="color:#2dd4bf;">德国</span>
+    </div>
+    <div class="stat-row">
+      <div class="stat-box"><strong>16 家</strong><span>收录品牌</span></div>
+      <div class="stat-box"><strong>{{ collections.articles.length }} 篇</strong><span>精选指南</span></div>
+      <div class="stat-box"><strong>全节点</strong><span>测速参考</span></div>
+    </div>
+  </div>
+</section>
+
+{% block scripts %}
+<script src="{{ 'js/globe.js' | rel(page.url) }}"></script>
+{% endblock %}
+
+<section class="section-block" aria-labelledby="sections-heading">
+  <div class="section-header">
+    <h2 id="sections-heading">核心栏目导航</h2>
+    <a class="more-link" href="{{ 'tags/index.html' | rel(page.url) }}">按标签索引 &rarr;</a>
+  </div>
+  <div class="grid-3">
+    <article class="card">
+      <div class="card-meta"><span class="badge">选型入口</span></div>
+      <h3><a href="{{ 'recommendations/index.html' | rel(page.url) }}">机场推荐</a></h3>
+      <p>按日常查阅、流媒体与远程办公需求筛选的机场VPN推荐方案。</p>
+      <div class="card-footer"><span>场景推荐</span><a href="{{ 'recommendations/index.html' | rel(page.url) }}">进入 &rarr;</a></div>
+    </article>
+    <article class="card">
+      <div class="card-meta"><span class="badge">横向对比</span></div>
+      <h3><a href="{{ 'rankings/index.html' | rel(page.url) }}">机场排行</a></h3>
+      <p>从晚高峰稳定性、速率、协议与价格透明度多维度对比。</p>
+      <div class="card-footer"><span>对比榜单</span><a href="{{ 'rankings/index.html' | rel(page.url) }}">进入 &rarr;</a></div>
+    </article>
+    <article class="card">
+      <div class="card-meta"><span class="badge">体验报告</span></div>
+      <h3><a href="{{ 'reviews/index.html' | rel(page.url) }}">机场测评</a></h3>
+      <p>记录实测环境、早晚高峰带宽波动与套餐优缺点。</p>
+      <div class="card-footer"><span>实测记录</span><a href="{{ 'reviews/index.html' | rel(page.url) }}">进入 &rarr;</a></div>
+    </article>
+    <article class="card">
+      <div class="card-meta"><span class="badge badge-dark">概念百科</span></div>
+      <h3><a href="{{ 'knowledge/index.html' | rel(page.url) }}">知识库</a></h3>
+      <p>通俗解释 Trojan、VLESS、Hysteria2 与 IEPL 专线原理。</p>
+      <div class="card-footer"><span>协议科普</span><a href="{{ 'knowledge/index.html' | rel(page.url) }}">进入 &rarr;</a></div>
+    </article>
+    <article class="card">
+      <div class="card-meta"><span class="badge badge-dark">实操指南</span></div>
+      <h3><a href="{{ 'tutorials/index.html' | rel(page.url) }}">使用教程</a></h3>
+      <p>Clash Verge、Shadowrocket 等桌面与移动端配置教程。</p>
+      <div class="card-footer"><span>分流教程</span><a href="{{ 'tutorials/index.html' | rel(page.url) }}">进入 &rarr;</a></div>
+    </article>
+    <article class="card">
+      <div class="card-meta"><span class="badge badge-dark">专题文章</span></div>
+      <h3><a href="{{ 'blog/index.html' | rel(page.url) }}">博客文章</a></h3>
+      <p>选购避坑指南、晚高峰卡顿排查与订阅链接安全习惯。</p>
+      <div class="card-footer"><span>深度观察</span><a href="{{ 'blog/index.html' | rel(page.url) }}">进入 &rarr;</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="section-block" aria-labelledby="top-providers-heading">
+  <div class="section-header">
+    <h2 id="top-providers-heading">精选节点服务对比速览</h2>
+    <a class="more-link" href="{{ 'rankings/index.html' | rel(page.url) }}">完整排行表 &rarr;</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>排名</th><th>服务名称</th><th>线路类型</th><th>入门流量</th><th>起步月费</th><th>综合评分</th><th>直达官网</th><th>详细测评</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in providers.slice(0, 6) %}
+        <tr>
+          <td><strong>#{{ p.rank }}</strong></td>
+          <td><strong><a href="{{ ('providers/' + p.slug + '/index.html') | rel(page.url) }}">{{ p.name }}</a></strong><div style="font-size:0.8rem;color:var(--text-muted);">{{ p.badge }}</div></td>
+          <td>{{ p.lineType }}</td>
+          <td>{{ p.entryPlan }}</td>
+          <td><strong>{{ p.priceRange }}</strong></td>
+          <td><strong>{{ p.overallScore }}</strong> / 10</td>
+          <td><a class="btn btn-primary" style="padding:0.35rem 0.75rem;font-size:0.82rem;" href="{{ p.affUrl }}" target="_blank" rel="noopener noreferrer nofollow">前往官网</a></td>
+          <td><a class="btn btn-secondary" style="padding:0.35rem 0.75rem;font-size:0.82rem;" href="{{ ('providers/' + p.slug + '/index.html') | rel(page.url) }}">详细测评</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-block split-feed" aria-label="精选内容与近期更新">
+  <div>
+    <div class="section-header">
+      <h2>精选图文指南</h2>
+      <a class="more-link" href="{{ 'recommendations/index.html' | rel(page.url) }}">全部推荐 &rarr;</a>
+    </div>
+    <div class="grid-2">
+      {% set featuredCount = 0 %}
+      {% for item in collections.articles %}
+        {% if item.data.featured and featuredCount < 2 %}
+          {% set featuredCount = featuredCount + 1 %}
+          {% set secMeta = site.sections[item.data.section] %}
+          <article class="card">
+            {% if item.data.cover %}
+            <a class="card-cover" href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">
+              <img src="{{ item.data.cover.src | rel(page.url) }}" alt="{{ item.data.cover.alt }}" width="1200" height="630" loading="lazy" decoding="async" />
+            </a>
+            {% endif %}
+            <div class="card-meta"><a class="badge" href="{{ secMeta.path | rel(page.url) }}">{{ secMeta.label }}</a><span>{{ item.data.updatedDate | formatDate }}</span></div>
+            <h3><a href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">{{ item.data.title }}</a></h3>
+            <p>{{ item.data.description }}</p>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <div>
+    <div class="section-header">
+      <h2>近期更新动态</h2>
+      <a class="more-link" href="{{ 'blog/index.html' | rel(page.url) }}">博客归档 &rarr;</a>
+    </div>
+    <div class="feed-list">
+      {% for item in collections.articles.slice(0, 5) %}
+        {% set secMeta = site.sections[item.data.section] %}
+        <article class="feed-item">
+          <div class="card-meta"><span class="badge badge-dark">{{ secMeta.label }}</span><time datetime="{{ item.data.updatedDate | isoDate }}">{{ item.data.updatedDate | formatDate }}</time></div>
+          <h3><a href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">{{ item.data.title }}</a></h3>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-block" aria-labelledby="home-faq-heading">
+  <div class="section-header">
+    <h2 id="home-faq-heading">常见问题速查 (FAQ)</h2>
+    <a class="more-link" href="{{ 'knowledge/index.html' | rel(page.url) }}">更多知识库 &rarr;</a>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>选择机场节点时最应该关注哪些指标？</summary>
+      <p>建议优先关注晚高峰（20:00–23:00）的稳定性与丢包率、所支持的现代加密协议（Trojan、VLESS、Hysteria2）、线路类型与价格透明度。</p>
+    </details>
+    <details class="faq-item">
+      <summary>「机场VPN推荐」中的直连节点和中转专线有什么区别？</summary>
+      <p>直连节点价格较低但在跨境网络拥堵时段易丢包；BGP 中转与 IEPL 专线通过国内入口优化路由，晚高峰通常更稳定。</p>
+    </details>
+  </div>
+</section>

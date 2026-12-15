@@ -1,0 +1,63 @@
+---
+layout: base.njk
+seoTitle: 机场排行 — 16家机场节点价格、流量与综合评分对比榜单 | VPNcnGo
+description: 查看2026年16家机场节点综合对比排行，对比起步月费、月度可用流量、单GB均价、线路类型与综合评分。
+breadcrumbTitle: 机场排行
+topbarStatus: 16 家服务商横向参数对比表
+---
+{% block headExtra %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "2026 机场节点综合对比排行",
+      "itemListElement": [
+        {% for p in providers %}
+        { "@type": "ListItem", "position": {{ p.rank }}, "name": {{ p.name | json | safe }} }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+  </script>
+{% endblock %}
+
+<section class="page-intro">
+  <h1>机场排行：16 家服务商价格、流量与线路架构对比</h1>
+  <p>横向对比各家机场服务的起步月费、入门流量配额、单 GB 均价、线路类型、综合评分与核验日期，方便在进行<strong>机场VPN推荐</strong>筛选时快速比对。</p>
+</section>
+
+<section class="section-block" style="margin-top:0;">
+  <div class="section-header"><h2>综合评分对比表 ({{ providers.length }} 家)</h2><a class="more-link" href="{{ 'recommendations/index.html' | rel(page.url) }}">卡片视图 &rarr;</a></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>排名</th><th>服务名称</th><th>线路架构</th><th>起步价格</th><th>入门流量</th><th>单GB均价</th><th>综合评分</th><th>核验与官网</th></tr></thead>
+      <tbody>
+        {% for p in providers %}
+        <tr>
+          <td><strong>#{{ p.rank }}</strong></td>
+          <td>
+            <strong><a href="{{ ('providers/' + p.slug + '/index.html') | rel(page.url) }}">{{ p.name }}</a></strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);">{{ p.badge }} · <a href="{{ ('providers/' + p.slug + '/index.html') | rel(page.url) }}">测速与套餐</a></div>
+          </td>
+          <td>{{ p.lineType }}</td>
+          <td><strong>{{ p.priceRange }}</strong></td>
+          <td>{{ p.entryPlan }}</td>
+          <td>{{ p.unitPrice }}</td>
+          <td><strong>{{ p.overallScore }}</strong> / 10</td>
+          <td>
+            <a class="btn btn-primary" style="padding:0.3rem 0.7rem;font-size:0.8rem;" href="{{ p.affUrl }}" target="_blank" rel="noopener noreferrer nofollow">前往官网</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-header"><h2>评分维度说明</h2></div>
+  <div class="grid-3">
+    <div class="card"><h3>晚高峰稳定性（40%）</h3><p>重点观察 20:00–23:00 时段的丢包率、延迟抖动与节点恢复速度。</p></div>
+    <div class="card"><h3>带宽速率与解锁（35%）</h3><p>测试香港、日本、新加坡、美国等常用地区的吞吐与流媒体连通性。</p></div>
+    <div class="card"><h3>价格透明度与售后（25%）</h3><p>评估流量计费规则、单 GB 性价比及工单响应效率。</p></div>
+  </div>
+</section>

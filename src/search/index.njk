@@ -1,0 +1,61 @@
+---
+layout: base.njk
+seoTitle: 站内搜索 — 检索节点指南、协议与教程 | VPNcnGo
+description: 在 vpncngo.top 站内搜索机场VPN推荐、机场测评、协议知识库与客户端配置教程。
+noindex: true
+breadcrumbTitle: 站内搜索
+topbarStatus: 离线/在线本地即时检索
+---
+<section class="page-intro">
+  <h1>站内搜索</h1>
+  <p>输入关键词（如协议名称、客户端、教程或场景）即时检索全站文章。</p>
+</section>
+
+<section class="card">
+  <form class="search-box" id="search-form" role="search">
+    <label for="search-input" class="skip-link">搜索全站内容</label>
+    <input id="search-input" name="q" type="search" placeholder="例如：Hysteria2、Clash Verge、机场VPN推荐、流媒体..." autocomplete="off" />
+    <button class="btn btn-primary" type="submit">搜索</button>
+  </form>
+  <p id="search-status" style="font-size:0.9rem;color:var(--text-light);margin:0;">请输入关键词开始搜索。</p>
+</section>
+
+<section id="search-results" class="grid-2" style="margin-top:1.25rem;" aria-live="polite"></section>
+
+{% block scripts %}
+<script src="{{ 'js/search-data.js' | rel(page.url) }}"></script>
+<script>
+  (function () {
+    var input = document.getElementById('search-input');
+    var form = document.getElementById('search-form');
+    var statusEl = document.getElementById('search-status');
+    var resultsEl = document.getElementById('search-results');
+    function escapeHtml(text) {
+      return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function runSearch(query) {
+      if (!statusEl || !resultsEl) return;
+      var q = query.trim().toLowerCase();
+      if (!q) { statusEl.textContent = '请输入关键词开始搜索。'; resultsEl.innerHTML = ''; return; }
+      var docs = window.SEARCH_INDEX || [];
+      var terms = q.split(/\s+/).filter(Boolean);
+      var matches = docs.filter(function (doc) {
+        var haystack = [doc.title, doc.description, doc.section, doc.category].concat(doc.tags).join(' ').toLowerCase();
+        return terms.every(function (t) { return haystack.indexOf(t) !== -1; });
+      });
+      statusEl.textContent = '找到 ' + matches.length + ' 条与「' + query.trim() + '」相关的结果。';
+      if (matches.length === 0) {
+        resultsEl.innerHTML = '<div class="card"><p>未找到匹配内容，建议尝试更短的关键词，或前往 <a href="../tags/index.html">标签索引</a> 浏览。</p></div>';
+        return;
+      }
+      resultsEl.innerHTML = matches.map(function (doc) {
+        return '<article class="card"><div class="card-meta"><span class="badge">' + escapeHtml(doc.section) + '</span><span>' + escapeHtml(doc.category) + '</span><span>更新于 ' + escapeHtml(doc.updatedDate) + '</span></div><h3><a href="' + escapeHtml(doc.url) + '">' + escapeHtml(doc.title) + '</a></h3><p>' + escapeHtml(doc.description) + '</p></article>';
+      }).join('');
+    }
+    var params = new URLSearchParams(window.location.search);
+    var initialQuery = params.get('q') || '';
+    if (input && initialQuery) { input.value = initialQuery; runSearch(initialQuery); }
+    if (form) { form.addEventListener('submit', function (e) { e.preventDefault(); runSearch(input ? input.value : ''); }); }
+  })();
+</script>
+{% endblock %}

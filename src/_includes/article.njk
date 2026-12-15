@@ -1,0 +1,192 @@
+{% extends "base.njk" %}
+
+{% set secMeta = site.sections[section] %}
+{% set ogType = "article" %}
+{% set ogImage = cover.src if cover else site.defaultOgImage %}
+{% set topbarStatus = "更新于 " + (updatedDate | formatDate) %}
+
+{% block headExtra %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "{% if section == 'tutorials' or section == 'knowledge' %}TechArticle{% else %}Article{% endif %}",
+      "headline": {{ title | json | safe }},
+      "description": {{ description | json | safe }},
+      "datePublished": "{{ pubDate | isoDate }}",
+      "dateModified": "{{ updatedDate | isoDate }}",
+      "author": { "@type": "Organization", "name": {{ (author or site.author) | json | safe }} },
+      "publisher": { "@type": "Organization", "name": {{ site.name | json | safe }}, "url": "{{ site.url }}" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ page.url | absUrl }}" }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "{{ secMeta.label }}", "item": "{{ site.url }}{{ secMeta.urlPath }}" },
+        { "@type": "ListItem", "position": 3, "name": {{ title | json | safe }} }
+      ]
+    }
+  </script>
+  {% if faqs and faqs.length %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {% for faq in faqs %}
+        {
+          "@type": "Question",
+          "name": {{ faq.question | json | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ faq.answer | json | safe }} }
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+  </script>
+  {% endif %}
+{% endblock %}
+
+{% block breadcrumbs %}
+  <li><a href="{{ 'index.html' | rel(page.url) }}">首页</a></li>
+  <li><span aria-hidden="true">/</span><a href="{{ secMeta.path | rel(page.url) }}">{{ secMeta.label }}</a></li>
+  <li><span aria-hidden="true">/</span><span aria-current="page">{{ title }}</span></li>
+{% endblock %}
+
+{% block content %}
+  {% set tocItems = content | extractToc %}
+  {% set related = collections.articles | relatedArticles(page.url, tags, section) %}
+
+  <div class="article-layout">
+    <article class="article-main">
+      <header class="article-header">
+        <div class="card-meta">
+          <a class="badge" href="{{ secMeta.path | rel(page.url) }}">{{ secMeta.label }}</a>
+          <span class="badge badge-dark">{{ category }}</span>
+        </div>
+        <h1>{{ title }}</h1>
+        <p class="article-summary">{{ description }}</p>
+        <div class="article-meta">
+          <span>作者：{{ author or site.author }}</span>
+          <span>发布：<time datetime="{{ pubDate | isoDate }}">{{ pubDate | formatDate }}</time></span>
+          <span>更新：<time datetime="{{ updatedDate | isoDate }}">{{ updatedDate | formatDate }}</time></span>
+        </div>
+      </header>
+
+      {% if dataSource or verifiedDate %}
+      <aside class="callout callout-warn" aria-label="信息来源与时效说明">
+        <p class="callout-title">信息来源与核验说明</p>
+        <p style="margin:0;font-size:0.9rem;">
+          {% if dataSource %}参考来源：{{ dataSource }}。{% endif %}
+          {% if verifiedDate %}最近核验日期：{{ verifiedDate | formatDate }}。{% endif %}
+          套餐价格与节点可用性可能随服务商策略调整，请以实际官网为准。
+        </p>
+      </aside>
+      {% endif %}
+
+      {% if cover %}
+      <figure class="article-figure">
+        <img src="{{ cover.src | rel(page.url) }}" alt="{{ cover.alt }}" width="{{ cover.width or 1200 }}" height="{{ cover.height or 630 }}" decoding="async" />
+        {% if cover.caption %}<figcaption>{{ cover.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endif %}
+
+      {% if keyTakeaways and keyTakeaways.length %}
+      <section class="callout" aria-label="核心要点">
+        <h2 class="callout-title" style="border:none;padding:0;margin-top:0;">核心要点速览</h2>
+        <ul>
+          {% for point in keyTakeaways %}
+            <li>{{ point }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <div class="prose">
+        {{ content | safe }}
+      </div>
+
+      {% if faqs and faqs.length %}
+      <section style="margin-top:2rem;">
+        <h2>常见问题 (FAQ)</h2>
+        <div class="faq-list">
+          {% for faq in faqs %}
+          <details class="faq-item">
+            <summary>{{ faq.question }}</summary>
+            <p>{{ faq.answer }}</p>
+          </details>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if tags and tags.length %}
+      <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+          <strong style="font-size:0.9rem;">本文标签：</strong>
+          <ul class="tag-list">
+            {% for tag in tags %}
+              <li><a class="tag-chip" href="{{ ('search/index.html?q=' + (tag | urlencode)) | rel(page.url) }}">#{{ tag }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </footer>
+      {% endif %}
+
+      {% set pager = collections.articles | prevNextArticle(page.url) %}
+      {% if pager.prev or pager.next %}
+      <nav class="post-pager" aria-label="文章上下篇导航">
+        {% if pager.prev %}
+        <a class="pager-card" href="{{ (pager.prev.url.slice(1) + 'index.html') | rel(page.url) }}">
+          <span class="pager-dir">&larr; 上一篇</span>
+          <span class="pager-title">{{ pager.prev.data.title }}</span>
+        </a>
+        {% endif %}
+        {% if pager.next %}
+        <a class="pager-card is-next" href="{{ (pager.next.url.slice(1) + 'index.html') | rel(page.url) }}">
+          <span class="pager-dir">下一篇 &rarr;</span>
+          <span class="pager-title">{{ pager.next.data.title }}</span>
+        </a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </article>
+
+    <aside class="sidebar-right" aria-label="文章目录与相关推荐">
+      {% if tocItems.length %}
+      <section class="sidebar-box">
+        <h2>文章目录</h2>
+        <ul class="toc-list">
+          {% for h in tocItems %}
+            <li><a href="#{{ h.id }}">{{ h.text }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if related.length %}
+      <section class="sidebar-box">
+        <h2>相关文章推荐</h2>
+        <ul class="toc-list">
+          {% for item in related %}
+            <li><a href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">{{ item.data.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section class="sidebar-box">
+        <h2>热门机场推荐直达</h2>
+        <ul class="toc-list">
+          {% for p in providers.slice(0, 4) %}
+            <li><a href="{{ ('providers/' + p.slug + '/index.html') | rel(page.url) }}">#{{ p.rank }} {{ p.name }}（{{ p.priceRange }}）</a></li>
+          {% endfor %}
+          <li><a href="{{ 'providers/tiaotiaoyu/index.html' | rel(page.url) }}">#16 跳跳鱼加速器（不限流量）</a></li>
+          <li><a href="{{ 'rankings/index.html' | rel(page.url) }}"><strong>查看全部 16 家排行 &rarr;</strong></a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+{% endblock %}

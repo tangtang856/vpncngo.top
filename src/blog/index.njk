@@ -1,0 +1,51 @@
+---
+layout: base.njk
+pagination:
+  data: collections.blog
+  size: 12
+  alias: posts
+permalink: "blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+seoTitle: 博客文章 — 机场VPN推荐专题、避坑指南与网络观察 | VPNcnGo
+description: 阅读关于机场VPN推荐趋势、新手避坑指南、晚高峰卡顿排查与订阅隐私保护的深度博客文章与实用技巧。
+breadcrumbTitle: 博客文章
+topbarStatus: 专题观察与避坑指南
+---
+<section class="page-intro">
+  <h1>博客文章：机场VPN推荐专题、避坑指南与网络观察</h1>
+  <p>定期分享节点选购经验、套餐计费陷阱识别、晚高峰网络优化思路以及跨区访问常见注意事项。</p>
+</section>
+
+<section class="section-block" style="margin-top:0;">
+  <div class="section-header">
+    <h2>最新文章 (第 {{ pagination.pageNumber + 1 }} / {{ pagination.pages.length }} 页)</h2>
+    <a class="more-link" href="{{ 'tags/index.html' | rel(page.url) }}">按标签浏览 &rarr;</a>
+  </div>
+  <div class="grid-3">
+    {% for item in posts %}
+    <article class="card">
+      <div class="card-meta"><span class="badge">博客文章</span><time datetime="{{ item.data.updatedDate | isoDate }}">{{ item.data.updatedDate | formatDate }}</time></div>
+      <h3><a href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">{{ item.data.title }}</a></h3>
+      <p>{{ item.data.description }}</p>
+      <div class="card-footer"><span>{{ item.data.category }}</span><a href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">阅读全文 &rarr;</a></div>
+    </article>
+    {% endfor %}
+  </div>
+
+  {% if pagination.pages.length > 1 %}
+  <nav class="pagination" aria-label="博客分页导航">
+    {% if pagination.href.previous %}
+      <a href="{{ (pagination.href.previous.slice(1) + 'index.html') | rel(page.url) }}">&larr; 上一页</a>
+    {% endif %}
+    {% for pHref in pagination.hrefs %}
+      {% if loop.index0 == pagination.pageNumber %}
+        <span class="is-active" aria-current="page">{{ loop.index }}</span>
+      {% else %}
+        <a href="{{ (pHref.slice(1) + 'index.html') | rel(page.url) }}">{{ loop.index }}</a>
+      {% endif %}
+    {% endfor %}
+    {% if pagination.href.next %}
+      <a href="{{ (pagination.href.next.slice(1) + 'index.html') | rel(page.url) }}">下一页 &rarr;</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+</section>

@@ -1,0 +1,247 @@
+---
+layout: base.njk
+pagination:
+  data: providers
+  size: 1
+  alias: brand
+permalink: "providers/{{ brand.slug }}/index.html"
+eleventyComputed:
+  seoTitle: "{{ brand.tdk.title }}"
+  description: "{{ brand.tdk.description }}"
+  keywords: "{{ brand.tdk.keywords }}"
+  topbarStatus: "排名 #{{ brand.rank }} · 核验日期：{{ brand.updatedDate }}"
+---
+{% block headExtra %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": {{ brand.tdk.title | json | safe }},
+      "description": {{ brand.tdk.description | json | safe }},
+      "datePublished": "{{ brand.updatedDate }}",
+      "dateModified": "{{ brand.updatedDate }}",
+      "author": { "@type": "Organization", "name": {{ site.author | json | safe }} },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ page.url | absUrl }}" }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "机场排行", "item": "{{ site.url }}/rankings/" },
+        { "@type": "ListItem", "position": 3, "name": {{ brand.name | json | safe }} }
+      ]
+    }
+  </script>
+  {% if brand.faqs and brand.faqs.length %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {% for faq in brand.faqs %}
+        {
+          "@type": "Question",
+          "name": {{ faq.question | json | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ faq.answer | json | safe }} }
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+  </script>
+  {% endif %}
+{% endblock %}
+
+{% block breadcrumbs %}
+  <li><a href="{{ 'index.html' | rel(page.url) }}">首页</a></li>
+  <li><span aria-hidden="true">/</span><a href="{{ 'rankings/index.html' | rel(page.url) }}">机场排行</a></li>
+  <li><span aria-hidden="true">/</span><span aria-current="page">{{ brand.name }}</span></li>
+{% endblock %}
+
+<div class="article-layout">
+  <article class="article-main">
+    <header class="article-header">
+      <div class="card-meta">
+        <span class="badge">排名 #{{ brand.rank }}</span>
+        <span class="badge badge-dark">{{ brand.badge }}</span>
+        <span>综合评分：<strong>{{ brand.overallScore }} / 10</strong></span>
+      </div>
+      <h1>{{ brand.name }}：套餐价格、流量配额与节点测速深度解析</h1>
+      <p class="article-summary">{{ brand.tagline }}</p>
+      <div class="article-meta">
+        <span>线路架构：{{ brand.lineType }}</span>
+        <span>参考来源：{{ brand.source }}</span>
+        <span>最近核验：<time datetime="{{ brand.updatedDate }}">{{ brand.updatedDate }}</time></span>
+      </div>
+      <div style="margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <a class="btn btn-primary" href="{{ brand.affUrl }}" target="_blank" rel="noopener noreferrer nofollow">前往 {{ brand.name }} 官网 &rarr;</a>
+        <a class="btn btn-secondary" href="{{ 'rankings/index.html' | rel(page.url) }}">返回全部 16 家排行</a>
+      </div>
+    </header>
+
+    <section class="callout" aria-label="选型定位速览">
+      <h2 class="callout-title" style="border:none;padding:0;margin-top:0;">核心定位与选型结论</h2>
+      <p style="margin:0;font-size:0.94rem;">{{ brand.overview }}</p>
+    </section>
+
+    <aside class="callout callout-warn" aria-label="信息核验提示">
+      <p class="callout-title">套餐与测速数据说明</p>
+      <p style="margin:0;font-size:0.9rem;">
+        以下套餐起步价与流量信息整理自 <strong>{{ brand.source }}</strong>（核验日期：{{ brand.updatedDate }}），测速指标为常规宽带环境参考值；实际速率受本地运营商与晚高峰网络环境影响，请以服务商官网实时页面为准。
+      </p>
+    </aside>
+
+    <div class="prose">
+      <h2 id="plans">一、套餐价格、流量配额与性价比分析</h2>
+      <div class="table-wrap" style="margin-bottom:1rem;">
+        <table>
+          <tbody>
+            <tr><th>服务名称</th><td><strong>{{ brand.name }}</strong>（本站排名 #{{ brand.rank }}）</td></tr>
+            <tr><th>起步价格</th><td><strong>{{ brand.priceRange }}</strong></td></tr>
+            <tr><th>入门流量</th><td><strong>{{ brand.entryPlan }}</strong>（单 GB 均价：{{ brand.unitPrice }}）</td></tr>
+            <tr><th>线路架构</th><td>{{ brand.lineType }}</td></tr>
+            <tr><th>支持协议</th><td>{{ brand.protocols.join(' / ') }}</td></tr>
+            <tr><th>覆盖地区</th><td>{{ brand.regions.join('、') }}</td></tr>
+            <tr><th>适用人群</th><td>{{ brand.suitableFor }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>{{ brand.pricingAnalysis }}</p>
+
+      <h2 id="pros">二、核心优势与架构亮点</h2>
+      <ul>
+        {% for item in brand.pros %}
+          <li>{{ item }}</li>
+        {% endfor %}
+        {% if brand.highlights %}
+          {% for h in brand.highlights %}
+            <li><strong>专属亮点：</strong>{{ h }}</li>
+          {% endfor %}
+        {% endif %}
+      </ul>
+
+      <h2 id="speed">三、分地区节点测速与晚高峰表现参考</h2>
+      <p>{{ brand.peakAnalysis }}</p>
+      <div class="table-wrap" style="margin-bottom:1.25rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>节点地区</th>
+              <th>参考延迟</th>
+              <th>晚高峰带宽参考</th>
+              <th>丢包率参考</th>
+              <th>解锁与适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in brand.speedMetrics %}
+            <tr>
+              <td><strong>{{ row.region }}</strong></td>
+              <td>{{ row.latency }}</td>
+              <td>{{ row.peakSpeed }}</td>
+              <td>{{ row.loss }}</td>
+              <td>{{ row.unlock }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="setup">四、客户端兼容性与分流配置建议</h2>
+      <p>{{ brand.name }} 支持 <strong>{{ brand.protocols.join(' / ') }}</strong> 协议体系，在常见桌面端与移动端均可顺畅部署：</p>
+      <ul>
+        <li><strong>Windows / macOS 桌面端</strong>：推荐使用基于 Mihomo 内核的 <a href="{{ 'tutorials/clash-verge-setup-guide/index.html' | rel(page.url) }}">Clash Verge (Rev)</a>，导入订阅后保持「规则 (Rule)」模式，即可实现国内网站直连、海外流量自动代理。</li>
+        <li><strong>iOS 移动端</strong>：推荐使用 <a href="{{ 'tutorials/shadowrocket-ios-guide/index.html' | rel(page.url) }}">Shadowrocket (小火箭)</a>，在「全局路由」选择「配置 (Config)」并开启打开时自动更新订阅。</li>
+        <li><strong>协议切换技巧</strong>：若对各协议特性不熟悉，可参考 <a href="{{ 'knowledge/proxy-protocols-explained/index.html' | rel(page.url) }}">Shadowsocks、Trojan、VLESS 与 Hysteria2 对比指南</a>。</li>
+      </ul>
+
+      <h2 id="notes">五、使用注意事项与购买建议</h2>
+      <ul>
+        {% for n in brand.notes %}
+          <li>{{ n }}</li>
+        {% endfor %}
+        <li>建议新用户先从月付或入门套餐体验本地晚高峰实际连通率，确认满意后再按需升级或续费。</li>
+      </ul>
+    </div>
+
+    {% if brand.faqs and brand.faqs.length %}
+    <section style="margin-top:1.75rem;">
+      <h2>六、{{ brand.name }} 常见问题 (FAQ)</h2>
+      <div class="faq-list">
+        {% for faq in brand.faqs %}
+        <details class="faq-item">
+          <summary>{{ faq.question }}</summary>
+          <p>{{ faq.answer }}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <div style="margin-top:1.75rem;padding:1.25rem;background:var(--primary-soft);border:1px solid #a7f3d0;border-radius:var(--radius-md);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+      <div>
+        <strong style="font-size:1.05rem;color:var(--primary-hover);">准备体验 {{ brand.name }}？</strong>
+        <div style="font-size:0.88rem;color:var(--text-muted);">{{ brand.priceRange }} · {{ brand.entryPlan }} · {{ brand.lineType }}</div>
+      </div>
+      <a class="btn btn-primary" href="{{ brand.affUrl }}" target="_blank" rel="noopener noreferrer nofollow">立即前往官网 &rarr;</a>
+    </div>
+
+    {% set prevBrand = providers[(brand.rank - 2 + providers.length) % providers.length] %}
+    {% set nextBrand = providers[brand.rank % providers.length] %}
+    <nav class="post-pager" aria-label="品牌上下家导航">
+      <a class="pager-card" href="{{ ('providers/' + prevBrand.slug + '/index.html') | rel(page.url) }}">
+        <span class="pager-dir">&larr; 上一家（#{{ prevBrand.rank }}）</span>
+        <span class="pager-title">{{ prevBrand.name }} · {{ prevBrand.priceRange }}</span>
+      </a>
+      <a class="pager-card is-next" href="{{ ('providers/' + nextBrand.slug + '/index.html') | rel(page.url) }}">
+        <span class="pager-dir">下一家（#{{ nextBrand.rank }}）&rarr;</span>
+        <span class="pager-title">{{ nextBrand.name }} · {{ nextBrand.priceRange }}</span>
+      </a>
+    </nav>
+  </article>
+
+  <aside class="sidebar-right" aria-label="侧边参数与目录">
+    <section class="sidebar-box">
+      <h2>页面目录</h2>
+      <ul class="toc-list">
+        <li><a href="#plans">一、套餐价格与性价比</a></li>
+        <li><a href="#pros">二、核心优势与架构亮点</a></li>
+        <li><a href="#speed">三、分地区测速与晚高峰</a></li>
+        <li><a href="#setup">四、客户端与分流建议</a></li>
+        <li><a href="#notes">五、注意事项与购买建议</a></li>
+      </ul>
+    </section>
+
+    <section class="sidebar-box">
+      <h2>评分概览</h2>
+      <ul class="toc-list">
+        <li>综合评分：<strong>{{ brand.overallScore }} / 10</strong></li>
+        <li>速率表现：{{ brand.speedScore }} / 10</li>
+        <li>晚高峰稳定性：{{ brand.stabilityScore }} / 10</li>
+        <li>性价比评分：{{ brand.valueScore }} / 10</li>
+      </ul>
+    </section>
+
+    <section class="sidebar-box">
+      <h2>选型与教程内链</h2>
+      <ul class="toc-list">
+        <li><a href="{{ 'recommendations/airport-vpn-selection-guide/index.html' | rel(page.url) }}">2026 机场VPN推荐选型指南</a></li>
+        <li><a href="{{ 'knowledge/iepl-vs-bgp-transit/index.html' | rel(page.url) }}">直连、BGP 中转与 IEPL 专线区别</a></li>
+        <li><a href="{{ 'tutorials/clash-verge-setup-guide/index.html' | rel(page.url) }}">Clash Verge 新手配置教程</a></li>
+      </ul>
+    </section>
+
+    <section class="sidebar-box">
+      <h2>其他热门品牌</h2>
+      <ul class="toc-list">
+        {% for other in providers %}
+          {% if other.slug != brand.slug and loop.index0 < 6 %}
+            <li><a href="{{ ('providers/' + other.slug + '/index.html') | rel(page.url) }}">#{{ other.rank }} {{ other.name }}（{{ other.priceRange }}）</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+  </aside>
+</div>

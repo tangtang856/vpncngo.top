@@ -1,0 +1,64 @@
+---
+layout: base.njk
+seoTitle: 机场推荐 — 16款高性价比机场VPN推荐与套餐价格对比 | VPNcnGo
+description: 汇总16家主流机场VPN推荐方案，覆盖不限流量专线、IEPL专线、IPLC纯专线与高性价比中转线路，附起步月费、月度流量与官网直达入口。
+breadcrumbTitle: 机场推荐
+topbarStatus: 16 款机场VPN推荐方案（含价格与流量）
+---
+<section class="page-intro">
+  <h1>机场推荐：按预算与场景选择适合的机场VPN推荐方案</h1>
+  <p>围绕日常查阅资料、4K 流媒体观看与远程办公等场景，整理 16 家主流<strong>机场VPN推荐</strong>服务商的起步价格、月度流量、线路架构与官网直达入口。</p>
+</section>
+
+<section class="section-block" style="margin-top:0;">
+  <div class="section-header">
+    <h2>精选机场服务推荐 ({{ providers.length }} 家)</h2>
+    <a class="more-link" href="{{ 'rankings/index.html' | rel(page.url) }}">查看完整排行表 &rarr;</a>
+  </div>
+  <div class="grid-3">
+    {% for p in providers %}
+    <article class="card">
+      <div class="card-meta"><span class="badge">{{ p.badge }}</span><span>评分 {{ p.overallScore }}/10</span></div>
+      <h3><a href="{{ ('providers/' + p.slug + '/index.html') | rel(page.url) }}">#{{ p.rank }} {{ p.name }}</a></h3>
+      <p>{{ p.tagline }}</p>
+      <ul style="margin:0;padding-left:1.15rem;font-size:0.86rem;color:var(--text-muted);">
+        <li>起步价格：<strong>{{ p.priceRange }}</strong>（{{ p.entryPlan }}）</li>
+        <li>单 GB 均价：{{ p.unitPrice }}</li>
+        <li>线路架构：{{ p.lineType }}</li>
+        <li>适用人群：{{ p.suitableFor }}</li>
+        {% if p.highlights %}
+          {% for h in p.highlights.slice(0, 2) %}
+            <li><strong>亮点：</strong>{{ h }}</li>
+          {% endfor %}
+        {% endif %}
+      </ul>
+      <div class="card-footer">
+        <a href="{{ ('providers/' + p.slug + '/index.html') | rel(page.url) }}">套餐与测速 &rarr;</a>
+        <a class="btn btn-primary" style="padding:0.35rem 0.8rem;font-size:0.84rem;" href="{{ p.affUrl }}" target="_blank" rel="noopener noreferrer nofollow">前往官网 &rarr;</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-header">
+    <h2>推荐专题与选购指南</h2>
+    <a class="more-link" href="{{ 'knowledge/index.html' | rel(page.url) }}">协议知识库 &rarr;</a>
+  </div>
+  <div class="grid-3">
+    {% for item in collections.recommendations %}
+    <article class="card">
+      {% if item.data.cover %}
+      <a class="card-cover" href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">
+        <img src="{{ item.data.cover.src | rel(page.url) }}" alt="{{ item.data.cover.alt }}" width="1200" height="630" loading="lazy" decoding="async" />
+      </a>
+      {% endif %}
+      <div class="card-meta"><span class="badge">机场推荐</span><time datetime="{{ item.data.updatedDate | isoDate }}">{{ item.data.updatedDate | formatDate }}</time></div>
+      <h3><a href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">{{ item.data.title }}</a></h3>
+      <p>{{ item.data.description }}</p>
+      <div class="card-footer"><span>{{ item.data.category }}</span><a href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">阅读全文 &rarr;</a></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

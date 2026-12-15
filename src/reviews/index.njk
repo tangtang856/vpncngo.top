@@ -1,0 +1,30 @@
+---
+layout: base.njk
+seoTitle: 机场测评 — 节点速度、晚高峰稳定性与实际体验报告 | VPNcnGo
+description: 真实测试与记录主流机场节点的带宽速率、丢包率、协议兼容性、套餐性价比及潜在不足。
+breadcrumbTitle: 机场测评
+topbarStatus: 线路实测与优缺点分析
+---
+<section class="page-intro">
+  <h1>机场测评：线路实测、协议表现与优缺点分析</h1>
+  <p>每篇测评文章均包含测试环境说明、早晚高峰速度对比、协议兼容性、套餐优缺点以及信息核验日期。</p>
+</section>
+
+<section class="section-block" style="margin-top:0;">
+  <div class="section-header"><h2>全部测评报告 ({{ collections.reviews.length }})</h2><a class="more-link" href="{{ 'recommendations/index.html' | rel(page.url) }}">查看推荐方案 &rarr;</a></div>
+  <div class="grid-3">
+    {% for item in collections.reviews %}
+    <article class="card">
+      {% if item.data.cover %}
+      <a class="card-cover" href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">
+        <img src="{{ item.data.cover.src | rel(page.url) }}" alt="{{ item.data.cover.alt }}" width="1200" height="630" loading="lazy" decoding="async" />
+      </a>
+      {% endif %}
+      <div class="card-meta"><span class="badge">机场测评</span><time datetime="{{ item.data.updatedDate | isoDate }}">{{ item.data.updatedDate | formatDate }}</time></div>
+      <h3><a href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">{{ item.data.title }}</a></h3>
+      <p>{{ item.data.description }}</p>
+      <div class="card-footer"><span>{{ item.data.category }}</span><a href="{{ (item.url.slice(1) + 'index.html') | rel(page.url) }}">阅读全文 &rarr;</a></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
