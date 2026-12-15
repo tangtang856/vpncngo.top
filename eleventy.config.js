@@ -6,6 +6,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy('src/images');
   eleventyConfig.addPassthroughCopy('src/favicon.svg');
   eleventyConfig.addPassthroughCopy('src/robots.txt');
+  eleventyConfig.addPassthroughCopy('src/CNAME');
 
   eleventyConfig.addFilter('rel', function (targetPath, pageUrl) {
     const current = pageUrl || this.page?.url || '/';
